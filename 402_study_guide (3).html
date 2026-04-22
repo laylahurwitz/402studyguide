@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>36-402 Study Guide — Exam 5</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+  :root {
+    --purple: #534AB7;
+    --purple-light: #EEEDFE;
+    --purple-border: #C5C1F0;
+    --teal: #0F6E56;
+    --teal-light: #E1F5EE;
+    --teal-border: #8ED6C0;
+    --amber: #BA7517;
+    --amber-light: #FDF3DC;
+    --amber-border: #EFC97A;
+    --text: #1a1a1a;
+    --text2: #4a4a4a;
+    --muted: #777;
+    --border: #e2dfd9;
+    --bg: #f8f7f4;
+    --card: #ffffff;
+    --code-bg: #f0eeed;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.75;
+    padding-bottom: 5rem;
+  }
+
+  /* HEADER */
+  .hdr {
+    background: var(--purple);
+    color: white;
+    padding: 2.25rem 3rem 1.75rem;
+    margin-bottom: 2.5rem;
+  }
+  .hdr h1 { font-size: 25px; font-weight: 600; }
+  .hdr .sub { font-size: 14px; opacity: 0.75; margin-top: 5px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 1rem; }
+  .chip { background: rgba(255,255,255,0.18); border-radius: 999px; padding: 3px 13px; font-size: 12.5px; }
+
+  .wrap { max-width: 870px; margin: 0 auto; padding: 0 2rem; }
+
+  /* TOC */
+  .toc { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem 1.75rem; margin-bottom: 2.5rem; }
+  .toc-lbl { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); margin-bottom: .6rem; }
+  .toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 2rem; }
+  .toc-grid a { color: var(--purple); font-size: 14px; text-decoration: none; }
+  .toc-grid a:hover { text-decoration: underline; }
+
+  /* SECTION */
+  .sec { margin-bottom: 3rem; }
+  .sec-hdr { display: flex; align-items: center; gap: 12px; border-bottom: 2.5px solid var(--purple); padding-bottom: .55rem; margin-bottom: 1.4rem; }
+  .sec-hdr.teal { border-color: var(--teal); }
+  .sec-hdr.amber { border-color: var(--amber); }
+  .sn { background: var(--purple); color: white; border-radius: 50%; width: 30px; height: 30px; min-width: 30px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; }
+  .sn.t { background: var(--teal); }
+  .sn.a { background: var(--amber); }
+  .sec-hdr h2 { font-size: 20px; font-weight: 600; }
+
+  /* CARD */
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.4rem 1.6rem; margin-bottom: 1.2rem; }
+  .lbl { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); margin-bottom: .5rem; }
+  .card h3 { font-size: 16px; font-weight: 600; margin-bottom: .65rem; }
+  .card p { margin-bottom: .55rem; }
+  .card ul { padding-left: 1.3rem; margin-bottom: .7rem; }
+  .card li { margin-bottom: 4px; }
+  .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+
+  /* MATH BLOCK — clean box */
+  .mblock {
+    background: var(--code-bg);
+    border-left: 3px solid var(--purple);
+    border-radius: 0 7px 7px 0;
+    padding: .9rem 1.25rem;
+    margin: .85rem 0;
+    overflow-x: auto;
+  }
+  .mblock.tl { border-left-color: var(--teal); }
+  .mblock.am { border-left-color: var(--amber); }
+
+  /* MathJax inline/display overrides */
+  mjx-container { font-size: 1em !important; }
+  .mblock mjx-container[display="true"] { margin: .35rem 0 !important; }
+
+  /* CALLOUT */
+  .call { border-radius: 8px; padding: .85rem 1.1rem; margin: .85rem 0; }
+  .call-t { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .35rem; }
+  .call p { margin: 0; font-size: 14.5px; }
+  .call ul { margin: 0; padding-left: 1.2rem; }
+  .call li { font-size: 14.5px; margin-bottom: 3px; }
+  .pu { background: var(--purple-light); border: 1px solid var(--purple-border); }
+  .pu .call-t { color: var(--purple); }
+  .te { background: var(--teal-light); border: 1px solid var(--teal-border); }
+  .te .call-t { color: var(--teal); }
+  .am { background: var(--amber-light); border: 1px solid var(--amber-border); }
+  .am .call-t { color: var(--amber); }
+
+  /* TIP */
+  .tip { background: #fffbea; border: 1px solid #f0c842; border-radius: 7px; padding: .7rem 1rem; margin: .85rem 0; font-size: 14px; color: #4a3200; }
+  .tip strong { color: #7a5000; }
+
+  /* GRIDS */
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: .85rem 0; }
+  .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin: .85rem 0; }
+  .mini { background: var(--bg); border-radius: 8px; padding: .85rem 1rem; border: 1px solid var(--border); }
+  .mini h4 { font-size: 13.5px; font-weight: 600; margin-bottom: .4rem; }
+  .mini p, .mini li { font-size: 13.5px; color: var(--text2); }
+  .mini ul { padding-left: 1.1rem; }
+
+  /* TABLE */
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: .85rem 0; }
+  th { background: var(--purple-light); color: #26215C; padding: 8px 12px; text-align: left; font-weight: 600; border: 1px solid var(--purple-border); }
+  td { padding: 7px 12px; border: 1px solid var(--border); vertical-align: top; }
+  tr:nth-child(even) td { background: #faf9f7; }
+
+  /* STEPS */
+  .step { display: flex; gap: 11px; align-items: flex-start; margin-bottom: .6rem; }
+  .stp { background: var(--teal); color: white; border-radius: 50%; width: 24px; height: 24px; min-width: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; margin-top: 3px; }
+  .stp.p { background: var(--purple); }
+  .stp.a { background: var(--amber); }
+  .step p { margin: 0; }
+
+  strong { font-weight: 600; }
+
+  @media print {
+    body { background: white; font-size: 13px; }
+    .hdr { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card { break-inside: avoid; page-break-inside: avoid; }
+  }
+  @media (max-width: 600px) {
+    .hdr { padding: 1.5rem 1.25rem; }
+    .wrap { padding: 0 1rem; }
+    .g2, .g3, .toc-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="wrap">
+    <h1>36-402 Final Exam Study Guide</h1>
+    <p class="sub">Spring 2026 &nbsp;·&nbsp; Exam 5: April 23 &nbsp;·&nbsp; Smoothing · Cross-validation · Bootstrap</p>
+    <div class="chips">
+      <span class="chip">Smoothing methods</span>
+      <span class="chip">Bias–variance tradeoff</span>
+      <span class="chip">Cross-validation</span>
+      <span class="chip">Bootstrap</span>
+      <span class="chip">Curse of dimensionality</span>
+      <span class="chip">Master cheatsheet</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div class="toc">
+  <div class="toc-lbl">Contents</div>
+  <div class="toc-grid">
+    <a href="#s1">1. Core regression setup</a>
+    <a href="#s5">5. Cross-validation</a>
+    <a href="#s2">2. Linear smoothers</a>
+    <a href="#s6">6. Bootstrap</a>
+    <a href="#s3">3. Kernel smoothing (deep dive)</a>
+    <a href="#s7">7. Curse of dimensionality</a>
+    <a href="#s4">4. Spline smoothing</a>
+    <a href="#s8">8. Master cheatsheet</a>
+  </div>
+</div>
+
+
+<!-- ══════════ S1 ══════════ -->
+<div class="sec" id="s1">
+  <div class="sec-hdr"><div class="sn">1</div><h2>Core regression setup</h2></div>
+
+  <div class="card">
+    <div class="lbl">Foundation — everything else builds on this</div>
+    <p>Regression = <strong>point-predict</strong> numerical random \(y\) from \(X\). Loss = squared error.</p>
+    <div class="mblock">$$\text{Goal: minimize } \mathbb{E}\!\left[(y - m(X))^2\right] \text{ over all functions } m$$</div>
+    <p>The unique solution is the <strong>true (optimal) regression function</strong>:</p>
+    <div class="mblock">$$M(X) = \mathbb{E}[Y \mid X = x] \quad\leftarrow\text{the conditional expectation}$$</div>
+    <p>This gives the <strong>fundamental decomposition</strong> — always true, no assumptions needed:</p>
+    <div class="mblock">$$y = M(X) + \varepsilon \quad\text{where}\quad \mathbb{E}[\varepsilon \mid X = x] = 0 \;\;\forall\, x$$</div>
+    <ul>
+      <li>\(\varepsilon\) is irreducible noise — it never disappears, no matter how much data you have</li>
+      <li>We do <strong>not</strong> need \(\varepsilon\) to be Gaussian, or \(\text{var}[\varepsilon \mid X]\) to be constant, or \(\varepsilon\) to be independent of \(X\)</li>
+      <li>\(\mathbb{E}[\varepsilon \mid X = x] = 0\) is <em>always</em> true by construction. If your model is wrong, residuals have nonzero mean somewhere</li>
+    </ul>
+    <div class="tip"><strong>Exam tip:</strong> MSE always has a floor of \(\sigma^2 = \text{var}[\varepsilon]\). No modeling trick removes irreducible noise.</div>
+  </div>
+
+  <div class="card">
+    <div class="lbl">Bias–variance decomposition</div>
+    <p>For any estimator \(\hat{m}(x)\) at a fixed point \(x\):</p>
+    <div class="mblock">
+      $$\mathbb{E}\!\left[(y - \hat{m}(x))^2 \mid X=x\right] \;=\; \underbrace{\text{var}[\varepsilon \mid x]}_{\text{noise}} \;+\; \underbrace{\bigl(M(x) - \mathbb{E}[\hat{m}(x)]\bigr)^2}_{\text{bias}^2} \;+\; \underbrace{\text{var}[\hat{m}(x)]}_{\text{estimation variance}}$$
+    </div>
+    <ul>
+      <li><strong>Noise</strong> — irreducible, can't eliminate</li>
+      <li><strong>Bias</strong> — systematic error from using a function shape that doesn't match reality</li>
+      <li><strong>Variance</strong> — \(\hat{m}\) fluctuates randomly across different datasets</li>
+      <li>Excess risk (what we can actually minimize) \(= \text{bias}^2 + \text{variance}\)</li>
+    </ul>
+    <div class="call pu">
+      <div class="call-t">The fundamental tradeoff</div>
+      <p>Smoother models → higher bias, lower variance. Wigglier models → lower bias, higher variance. Cross-validation finds the right balance.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ S2 ══════════ -->
+<div class="sec" id="s2">
+  <div class="sec-hdr"><div class="sn">2</div><h2>Linear smoothers — the unifying framework</h2></div>
+
+  <div class="card">
+    <p>Almost every regression method you've seen is a <strong>linear smoother</strong>:</p>
+    <div class="mblock">$$\hat{m}(X_0) = \sum_{i=1}^n w(X_0, X_i)\, y_i \quad\leftarrow\text{weighted sum of observed } y \text{ values}$$</div>
+    <p>"Linear" because it's linear in the \(y_i\) (not necessarily in \(X\)). In matrix form: \(\hat{Y} = HY\) where \(H\) is the <strong>hat matrix</strong>.</p>
+
+    <table>
+      <tr><th>Method</th><th>How weights work</th><th>Tuning parameter</th></tr>
+      <tr><td>1-NN</td><td>1 for closest point, 0 otherwise</td><td>none</td></tr>
+      <tr><td>k-NN</td><td>\(1/k\) for each of \(k\) nearest, 0 otherwise</td><td>\(k\) — pick by CV</td></tr>
+      <tr><td>Kernel smoothing</td><td>\(K\!\left(\frac{X_0 - X_i}{h}\right)\) normalized to sum to 1</td><td>bandwidth \(h\) — pick by CV</td></tr>
+      <tr><td>Spline smoothing</td><td>Complicated, but always linear in \(y\)</td><td>penalty \(\lambda\) — pick by CV</td></tr>
+      <tr><td>OLS linear regression</td><td>From hat matrix \(H = X(X^\top X)^{-1}X^\top\)</td><td>which predictors to include</td></tr>
+    </table>
+    <div class="tip"><strong>Exam tip:</strong> Linear regression weights are "weird" — they only make sense if you force a straight line regardless of the true shape of \(M\).</div>
+  </div>
+
+  <div class="card">
+    <div class="lbl">k-Nearest Neighbors</div>
+    <div class="mblock">$$\hat{m}(X_0) = \frac{1}{k}\sum_{i \in \text{k-NN}(X_0)} y_i$$</div>
+    <ul>
+      <li><strong>1-NN:</strong> asymptotically unbiased (\(X_{NN} \to X_0\) as \(n \to \infty\) if \(M\) is continuous), but MSE \(\to 2\sigma^2\) — noise term never dies</li>
+      <li><strong>k-NN, fixed \(k\), \(n \to \infty\):</strong> MSE \(\to (1 + 1/k)\,\sigma^2\)</li>
+      <li>Bigger \(k\): more averaged → lower variance, but kth neighbor is farther → higher bias</li>
+      <li>Smaller \(k\): lower bias, higher variance. Always choose by CV.</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- ══════════ S3 ══════════ -->
+<div class="sec" id="s3">
+  <div class="sec-hdr"><div class="sn">3</div><h2>Kernel smoothing — full deep dive</h2></div>
+
+  <div class="card">
+    <div class="lbl">Definition (Nadaraya-Watson)</div>
+    <div class="mblock">$$\hat{m}(X) = \frac{\displaystyle\sum_{i=1}^n K\!\left(\frac{X - X_i}{h}\right) y_i}{\displaystyle\sum_{j=1}^n K\!\left(\frac{X - X_j}{h}\right)}$$</div>
+    <p><strong>Requirements for kernel \(K(u)\):</strong></p>
+    <ul>
+      <li>\(K(u) \geq 0\) for all \(u\)</li>
+      <li>\(\int K(u)\,du = 1\) &nbsp;(it's a probability density)</li>
+      <li>\(\int K(u)\cdot u\,du = 0\) &nbsp;(zero mean / symmetric)</li>
+      <li>\(\int K(u)\cdot u^2\,du = \sigma^2_K < \infty\) &nbsp;(finite variance)</li>
+      <li>\(K(u) \to 0\) as \(|u| \to \infty\) &nbsp;(distant points down-weighted)</li>
+    </ul>
+    <div class="g2">
+      <div class="mini">
+        <h4>Uniform (boxcar)</h4>
+        <p>\(K(u) = \tfrac{1}{2}\,\mathbf{1}(|u| \leq 1)\)</p>
+        <p>Equal weight within \(\pm h\), zero outside. Easiest for derivations.</p>
+      </div>
+      <div class="mini">
+        <h4>Gaussian</h4>
+        <p>\(K(u) = \frac{1}{\sqrt{2\pi}}e^{-u^2/2}\)</p>
+        <p>Every point gets some weight, decaying smoothly with distance.</p>
+      </div>
+    </div>
+    <p style="margin-top:.75rem"><strong>Bandwidth \(h\):</strong> the scale of the window (how far counts as "near").</p>
+    <ul>
+      <li>Large \(h\) → many distant points averaged → <strong>low variance, high bias</strong></li>
+      <li>Small \(h\) → few nearby points → <strong>low bias, high variance</strong></li>
+      <li>\(h \to 0\) as \(n \to \infty\) — want less smoothing as data grows. \(h\) is NOT a fixed parameter.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="lbl">Bias — derivation (know this cold)</div>
+    <p>Taylor-expand \(M(X_i)\) around \(x\), using the uniform kernel over \([x-h, x+h]\):</p>
+    <div class="mblock">
+      $$\mathbb{E}[\hat{m}(x)] \approx M(x) + h^2\left[\frac{M''(x)}{2}\,\sigma^2_K + M'(x)\frac{p'(x)}{p(x)}\,\sigma^2_K\right]$$
+      $$\boxed{\text{Bias} = \mathbb{E}[\hat{m}(x)] - M(x) = O(h^2)}$$
+    </div>
+    <p>Two sources of bias:</p>
+    <ul>
+      <li><strong>Slope term:</strong> if \(M'(x) \neq 0\) and \(p'(x) \neq 0\), the \(X_i\) in the window cluster on one side → pulls average away from \(M(x)\)</li>
+      <li><strong>Curvature term:</strong> if \(M''(x) \neq 0\), the function bends, so the local average misses the true value</li>
+    </ul>
+    <div class="tip"><strong>Key:</strong> Bias \(= O(h^2)\). As \(h \downarrow 0\), bias \(\to 0\). As \(h\) grows, you average distant different points → bias grows.</div>
+  </div>
+
+  <div class="card">
+    <div class="lbl">Variance</div>
+    <div class="mblock">
+      $$\text{Points } X_i \text{ in window of width } 2h \approx n \cdot p(x) \cdot 2h$$
+      $$\boxed{\text{var}[\hat{m}(x)] \approx \frac{\sigma^2}{n\,p(x)\,h} = O\!\left(\frac{1}{nh}\right)}$$
+    </div>
+    <p>Larger \(h\) → more points in window → averaging more \(\varepsilon\) → lower variance. Smaller \(h\) → higher variance.</p>
+  </div>
+
+  <div class="card">
+    <div class="lbl">Optimal bandwidth and convergence rate — KEY</div>
+    <p>Total excess MSE in 1D:</p>
+    <div class="mblock">$$\text{Excess MSE} \approx b\,h^4 + \frac{v}{nh}$$</div>
+    <p>Minimize over \(h\) by setting derivative to zero:</p>
+    <div class="mblock">
+      $$\frac{d}{dh}\!\left[b\,h^4 + \frac{v}{nh}\right] = 4b\,h^3 - \frac{v}{nh^2} = 0$$
+      $$\boxed{h^* = O\!\left(n^{-1/5}\right)}$$
+    </div>
+    <p>Plug \(h^*\) back in:</p>
+    <div class="mblock">$$\boxed{\text{Excess MSE at } h^* = O\!\left(n^{-4/5}\right)}$$</div>
+    <div class="call pu">
+      <div class="call-t">Key facts</div>
+      <ul>
+        <li>\(h^* \to 0\) as \(n \to \infty\) — want less smoothing with more data</li>
+        <li>\(h^*\) depends on unknown constants \(b, v\) → use CV in practice</li>
+        <li>Same rate \(O(n^{-4/5})\) holds for k-NN and splines in 1D</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ S4 ══════════ -->
+<div class="sec" id="s4">
+  <div class="sec-hdr"><div class="sn">4</div><h2>Spline smoothing</h2></div>
+
+  <div class="card">
+    <div class="lbl">The spline objective — penalized fitting</div>
+    <div class="mblock">$$\min_{m}\;\sum_{i=1}^n\!\bigl(y_i - m(X_i)\bigr)^2 \;+\; \lambda\!\int\!\bigl(m''(x)\bigr)^2\,dx$$</div>
+    <ul>
+      <li>\(\lambda\) = penalty factor: controls smoothness vs. fit tradeoff</li>
+      <li>\(\lambda \to \infty\): heavy penalty on curvature → nearly a straight line (OLS)</li>
+      <li>\(\lambda \to 0\): tiny penalty → interpolates through data points</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="lbl">Properties of the solution</div>
+    <p>The minimizer is always a <strong>piecewise cubic polynomial</strong>:</p>
+    <ul>
+      <li>Knots (breakpoints) at each data point \(X_1 < X_2 < \cdots < X_n\)</li>
+      <li>\(m\), \(m'\), and \(m''\) are all continuous at each knot</li>
+      <li>\(m\) is linear outside \([X_1, X_n]\) — no data there, no reason to curve</li>
+    </ul>
+    <div class="g2">
+      <div class="mini"><h4>Low \(\lambda\)</h4><p>Wiggly, low bias, high variance, fits data closely.</p></div>
+      <div class="mini"><h4>High \(\lambda\)</h4><p>Smooth, high bias, low variance, further from points.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="lbl">Basis function representation</div>
+    <p>Write \(m(x) = \sum_j b_j f_j(x)\). In matrix form with roughness matrix \(R_{ij} = \int f_i''(x)\,f_j''(x)\,dx\):</p>
+    <div class="mblock">
+      $$\min_{\mathbf{b}}\;(\mathbf{y} - F\mathbf{b})^\top(\mathbf{y} - F\mathbf{b}) + \lambda\,\mathbf{b}^\top R\,\mathbf{b}$$
+      $$\hat{\mathbf{b}} = (F^\top F + \lambda R)^{-1} F^\top \mathbf{y} \quad\leftarrow\text{linear in }\mathbf{y}!$$
+    </div>
+    <div class="tip"><strong>Exam tip:</strong> Splines are linear smoothers — \(\hat{Y} = HY\) for some hat matrix \(H\). The LOOCV shortcut applies.</div>
+  </div>
+</div>
+
+
+<!-- ══════════ S5 ══════════ -->
+<div class="sec" id="s5">
+  <div class="sec-hdr sec-hdr teal"><div class="sn t">5</div><h2>Cross-validation</h2></div>
+
+  <div class="card">
+    <div class="lbl">Why we need it</div>
+    <p>We want low <strong>risk</strong> = expected error on <em>new</em> data:</p>
+    <div class="mblock">$$\text{Risk} = \mathbb{E}\!\left[(y_{\text{new}} - \hat{m}(x_{\text{new}}))^2\right]$$</div>
+    <p>In-sample training error is a <strong>biased underestimate</strong> of risk — the model memorized the training data. This is called <strong>optimism bias</strong>.</p>
+    <div class="mblock">$$\text{For squared error: } \text{optimism} = \frac{2}{n}\sum_{i=1}^n \text{Cov}(y_i,\, \hat{y}_i)$$</div>
+    <p>Cross-validation corrects for this by estimating out-of-sample error directly.</p>
+  </div>
+
+  <div class="card">
+    <div class="lbl">Option A — hold-out / test set</div>
+    <div class="step"><div class="stp a">1</div><p>Randomly split data into training set and held-out test set</p></div>
+    <div class="step"><div class="stp a">2</div><p>Fit model on training set only — never touch the test set during fitting</p></div>
+    <div class="step"><div class="stp a">3</div><p>Evaluate predictions on test set → unbiased risk estimate</p></div>
+    <div class="call am"><div class="call-t">Drawback</div><p>Wastes data. A large chunk of your data is off-limits for model building. Evaluation also has high variance because it uses fewer points.</p></div>
+  </div>
+
+  <div class="card">
+    <div class="lbl">Option B — k-fold cross-validation (the main approach)</div>
+    <p>Every data point gets to be in the test set exactly once.</p>
+    <div class="step"><div class="stp">1</div><p>Randomly divide all \(n\) points into \(k\) equally-sized folds</p></div>
+    <div class="step"><div class="stp">2</div><p>For each fold \(i = 1, \ldots, k\): train on all other folds, predict on fold \(i\), record errors</p></div>
+    <div class="step"><div class="stp">3</div><p>Average errors across all \(k\) folds</p></div>
+    <div class="mblock">$$\text{CV error} = \frac{1}{n}\sum_{i=1}^n \bigl(y_i - \hat{m}_{-\text{fold}(i)}(X_i)\bigr)^2$$</div>
+    <div class="g2">
+      <div class="mini">
+        <h4>Common choices of \(k\)</h4>
+        <p><strong>\(k = 5\) or \(k = 10\)</strong> — best balance, most common</p>
+        <p><strong>\(k = n\)</strong> — leave-one-out CV (LOOCV), expensive</p>
+      </div>
+      <div class="mini">
+        <h4>Uses for CV</h4>
+        <p>Pick \(h\) for kernel smoothing</p>
+        <p>Pick \(k\) for k-NN</p>
+        <p>Pick \(\lambda\) for splines</p>
+        <p>Model comparison &amp; variable selection</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="lbl">Option C — LOOCV and the shortcut</div>
+    <div class="mblock">$$\text{LOOCV} = \frac{1}{n}\sum_{i=1}^n \bigl(y_i - \hat{m}_{(-i)}(X_i)\bigr)^2$$</div>
+    <p>Fitting \(n\) separate models is expensive. For <strong>linear smoothers</strong> there is a shortcut — fit the model only once:</p>
+    <div class="mblock">$$\boxed{\text{LOOCV} = \frac{1}{n}\sum_{i=1}^n \left(\frac{y_i - \hat{y}_i}{1 - H_{ii}}\right)^{\!2}}$$
+    <p style="font-size:13px;color:#555;margin-top:.4rem;">where \(H_{ii}\) = \(i\)-th diagonal of the hat matrix, \(\hat{y}_i\) = fitted value from the <em>full</em> fit</p></div>
+    <p>AIC is another approximation to LOOCV that's even faster to compute.</p>
+    <div class="tip"><strong>Exam tip:</strong> The shortcut exists because \(\hat{Y} = HY\) is linear in \(Y\). This lets you compute the leave-one-out fit from the full fit without refitting \(n\) times.</div>
+  </div>
+
+  <div class="card">
+    <div class="lbl">Inference after model selection</div>
+    <p>CV model selection makes your model choice random (depends on the data). Standard \(p\)-values and CIs <strong>don't account for this extra randomness</strong> — your reported intervals will be too narrow. Fix: <strong>data splitting</strong>. Hold out part of the data. Select model on training portion only. Do inference on the held-out portion.</p>
+  </div>
+</div>
+
+
+<!-- ══════════ S6 ══════════ -->
+<div class="sec" id="s6">
+  <div class="sec-hdr teal"><div class="sn t">6</div><h2>Bootstrap</h2></div>
+
+  <div class="card">
+    <div class="lbl">The big idea</div>
+    <p>Data is random → every statistic computed from data is random → conclusions are uncertain. The <strong>sampling distribution</strong> of a statistic tells us how much it varies across repeated studies. For most estimators, we can't compute this analytically. The bootstrap gives a simulation-based approximation.</p>
+  </div>
+
+  <div class="card">
+    <div class="lbl">The bootstrap principle</div>
+    <div class="step"><div class="stp p">1</div><p>Estimate the data-generating distribution \(\hat{P}\) from your sample</p></div>
+    <div class="step"><div class="stp p">2</div><p>Simulate many new datasets from \(\hat{P}\)</p></div>
+    <div class="step"><div class="stp p">3</div><p>Compute your statistic \(\hat{\theta}^*\) on each simulated dataset</p></div>
+    <div class="step"><div class="stp p">4</div><p>The distribution of \(\{\hat{\theta}^*_1, \ldots, \hat{\theta}^*_B\}\) approximates the true sampling distribution</p></div>
+    <div class="step"><div class="stp p">5</div><p>Summarize: standard error, bias, confidence intervals, \(p\)-values</p></div>
+  </div>
+
+  <div class="card">
+    <div class="lbl">Three flavors of bootstrap</div>
+    <div class="g3">
+      <div class="mini">
+        <h4>Parametric</h4>
+        <p>Fit a parametric model, simulate new data from it. Best when you trust the model.</p>
+      </div>
+      <div class="mini">
+        <h4>Nonparametric</h4>
+        <p>Use empirical distribution = resample <em>with replacement</em>. Model-free, most common.</p>
+      </div>
+      <div class="mini">
+        <h4>Residual (hybrid)</h4>
+        <p>Estimate regression curve, resample residuals, add to fitted values. Good for regression.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="lbl">Bootstrap summaries</div>
+    <div class="mblock">
+      $$\text{Bootstrap SE:} \quad \widehat{SE} = \text{sd}\!\left(\hat{\theta}^*_1, \ldots, \hat{\theta}^*_B\right)$$
+      $$\text{Bootstrap bias:} \quad \widehat{\text{bias}} = \overline{\hat{\theta}^*} - \hat{\theta}$$
+      $$\text{Normal CI:} \quad \hat{\theta} \pm z_{\alpha/2}\cdot\widehat{SE}$$
+      $$\text{Percentile CI:} \quad \left[\hat{\theta}^*_{(\alpha/2)},\; \hat{\theta}^*_{(1-\alpha/2)}\right]$$
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="lbl">Bootstrap for testing regression specifications</div>
+    <p>Is my parametric model correctly specified?</p>
+    <div class="step"><div class="stp">1</div><p>Fit parametric model \(\hat{m}_{\text{param}}\) and nonparametric model \(\hat{m}_{\text{np}}\)</p></div>
+    <div class="step"><div class="stp">2</div><p>Test statistic \(D = \text{MSE}_{\text{param}} - \text{MSE}_{\text{np}}\) &nbsp;(should be \(\approx 0\) if parametric is right)</p></div>
+    <div class="step"><div class="stp">3</div><p>Bootstrap under null: simulate data from the parametric model, refit both, recompute \(D^*\)</p></div>
+    <div class="step"><div class="stp">4</div><p>\(p\text{-value} = P(D^* \geq D_{\text{obs}})\)</p></div>
+    <div class="mblock">
+      $$\text{Large } D,\;\text{small } p \;\Rightarrow\; \text{reject} \;\Rightarrow\; \text{parametric model is WRONG}$$
+      $$\text{Small } D,\;\text{large } p \;\Rightarrow\; \text{fail to reject} \;\Rightarrow\; \text{parametric model is OK}$$
+    </div>
+    <p><strong>Alternative check:</strong> compute residuals \(e_i = y_i - \hat{m}_{\text{param}}(X_i)\), smooth them. If model is correct, \(r(x) = \mathbb{E}[e \mid X = x] \approx 0\) everywhere.</p>
+    <div class="tip"><strong>Exam tip:</strong> Data splitting and CV are themselves forms of simulation — simulating the process of generalizing to new data. That's why they're in the same unit as bootstrap.</div>
+  </div>
+
+  <div class="card">
+    <div class="lbl">When does bootstrap fail?</div>
+    <ul>
+      <li>When small discrepancies between \(\hat{P}\) and \(P\) lead to large errors (e.g., estimating extreme quantiles)</li>
+      <li>When the statistic depends heavily on rare events in the tails</li>
+      <li>When \(n\) is very small, so the empirical distribution is a poor approximation</li>
+    </ul>
+    <p>More replications \(B\) is always better with diminishing returns. \(B = 200\) often enough for SE; \(B = 1000\) for CIs.</p>
+  </div>
+</div>
+
+
+<!-- ══════════ S7 ══════════ -->
+<div class="sec" id="s7">
+  <div class="sec-hdr"><div class="sn">7</div><h2>Curse of dimensionality</h2></div>
+
+  <div class="card">
+    <div class="lbl">How convergence rate degrades with dimension \(p\)</div>
+    <p>In \(p\) dimensions with kernel smoothing (product kernel):</p>
+    <div class="mblock">
+      $$\text{Excess MSE} \approx b\,h^4 + \frac{v}{n\,h^p}$$
+      $$h^* = O\!\left(n^{-1/(p+4)}\right)$$
+      $$\boxed{\text{Excess MSE at } h^* = O\!\left(n^{-4/(p+4)}\right)}$$
+    </div>
+    <table>
+      <tr><th>Dimension \(p\)</th><th>Rate</th><th>Interpretation</th></tr>
+      <tr><td>\(p = 1\)</td><td>\(O(n^{-4/5}) \approx O(n^{-0.80})\)</td><td>Fastest nonparametric rate</td></tr>
+      <tr><td>\(p = 2\)</td><td>\(O(n^{-4/6}) \approx O(n^{-0.67})\)</td><td>Noticeably slower</td></tr>
+      <tr><td>\(p = 5\)</td><td>\(O(n^{-4/9}) \approx O(n^{-0.44})\)</td><td>Getting bad</td></tr>
+      <tr><td>\(p = 10\)</td><td>\(O(n^{-4/14}) \approx O(n^{-0.29})\)</td><td>Very slow</td></tr>
+      <tr><td>\(p = 100\)</td><td>\(O(n^{-4/104}) \approx O(n^{-0.04})\)</td><td>Essentially not converging</td></tr>
+    </table>
+    <div class="call pu">
+      <div class="call-t">The minimax theorem</div>
+      <p>Every universally consistent method — k-NN, splines, neural nets, anything — must converge at most this rate \(O(n^{-4/(p+4)})\) on the hardest problems. To go faster, you must correctly assume structure in \(M(X)\).</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="lbl">Escaping the curse — assume structure</div>
+    <table>
+      <tr><th>Assumption</th><th>Rate if correct</th><th>Rate if wrong</th></tr>
+      <tr><td>Parametric model (correct)</td><td>\(O(1/n)\) — fastest possible</td><td>\(O(1)\) — stuck at constant bias forever</td></tr>
+      <tr><td>Linear model (correct)</td><td>\(O(1/n)\)</td><td>\(O(1)\) — converges to wrong answer</td></tr>
+      <tr><td>Additive model (correct)</td><td>\(\approx O(n^{-4/5})\)</td><td>Converges to best additive approximation</td></tr>
+      <tr><td>Fully nonparametric</td><td>\(O(n^{-4/(p+4)})\) — always consistent</td><td>Cannot be wrong</td></tr>
+    </table>
+    <ul style="margin-top:.75rem">
+      <li><strong>Additive models:</strong> \(M(X) \approx \sum_j f_j(X_j)\). Each coordinate contributes separately → only need 1D smoothing → rate stays \(O(n^{-4/5})\) if assumption is right</li>
+      <li><strong>GLMs / GAMs:</strong> assume log-odds is linear or additive in \(X\)</li>
+      <li><strong>Graphical models:</strong> assume conditional independence among variables → factorize the joint distribution</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- ══════════ S8 ══════════ -->
+<div class="sec" id="s8">
+  <div class="sec-hdr amber"><div class="sn a">8</div><h2>Master cheatsheet</h2></div>
+
+  <div class="card">
+    <div class="lbl">All model types — from your class Master Table</div>
+    <table>
+      <tr><th>Model type</th><th>Parametric?</th><th>Bias</th><th>Variance</th><th>Convergence rate</th><th>Notes</th></tr>
+      <tr><td><strong>Parametric (correct)</strong></td><td>Yes</td><td>\(\to 0\)</td><td>Low</td><td>\(O(1/n)\)</td><td>Fastest — if model is right</td></tr>
+      <tr><td><strong>Parametric (wrong)</strong></td><td>Yes</td><td>\(O(1)\)</td><td>Low</td><td>\(O(1)\) — stuck</td><td>Converges to wrong answer</td></tr>
+      <tr><td><strong>Additive / GAM (correct)</strong></td><td>No</td><td>Low</td><td>Medium</td><td>\(O(n^{-4/5})\)</td><td>Structured but flexible</td></tr>
+      <tr><td><strong>Additive / GAM (wrong)</strong></td><td>No</td><td>Lower</td><td>Medium</td><td>\(O(n^{-4/5})\)</td><td>Converges to best additive approx</td></tr>
+      <tr><td><strong>Fully nonparametric</strong></td><td>No</td><td>Lowest</td><td>Highest</td><td>\(O(n^{-4/(4+p)})\)</td><td>Curse of dim; always consistent</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="lbl">Smoothing parameter rules — universal pattern</div>
+    <table>
+      <tr><th>Method</th><th>Parameter</th><th>Increase it</th><th>Decrease it</th><th>How to choose</th></tr>
+      <tr><td>k-NN</td><td>\(k\)</td><td>↑ bias, ↓ variance, smoother</td><td>↓ bias, ↑ variance, wigglier</td><td>CV</td></tr>
+      <tr><td>Kernel smoothing</td><td>\(h\)</td><td>↑ bias, ↓ variance, smoother</td><td>↓ bias, ↑ variance, wigglier</td><td>CV</td></tr>
+      <tr><td>Spline smoothing</td><td>\(\lambda\)</td><td>↑ bias, ↓ variance, smoother</td><td>↓ bias, ↑ variance, wigglier</td><td>CV</td></tr>
+    </table>
+    <div class="tip"><strong>Universal pattern:</strong> More smoothing ALWAYS means higher bias and lower variance. Less smoothing ALWAYS means lower bias and higher variance. Always use CV to choose the parameter.</div>
+  </div>
+
+  <div class="card">
+    <div class="lbl">All key formulas</div>
+    <p><strong>True regression function &amp; decomposition:</strong></p>
+    <div class="mblock">
+      $$M(X) = \mathbb{E}[Y \mid X = x], \quad y = M(X) + \varepsilon, \quad \mathbb{E}[\varepsilon \mid X] = 0$$
+      $$\mathbb{E}[(y-\hat{m})^2 \mid X] = \underbrace{\sigma^2}_{\text{noise}} + \underbrace{(M - \mathbb{E}[\hat{m}])^2}_{\text{bias}^2} + \underbrace{\text{var}[\hat{m}]}_{\text{est. variance}}$$
+    </div>
+    <p><strong>Kernel smoothing (1D):</strong></p>
+    <div class="mblock">
+      $$\text{Bias} = O(h^2), \quad \text{Var} = O\!\left(\frac{1}{nh}\right), \quad h^* = O(n^{-1/5}), \quad \text{Excess MSE}^* = O(n^{-4/5})$$
+    </div>
+    <p><strong>In \(p\) dimensions (kernel, k-NN, splines all share this):</strong></p>
+    <div class="mblock">
+      $$h^* = O\!\left(n^{-1/(p+4)}\right), \qquad \text{Excess MSE}^* = O\!\left(n^{-4/(p+4)}\right)$$
+    </div>
+    <p><strong>Spline objective &amp; solution:</strong></p>
+    <div class="mblock">
+      $$\min_m\;\sum_i(y_i - m(X_i))^2 + \lambda\!\int\!(m'')^2\,dx$$
+      $$\hat{\mathbf{b}} = (F^\top F + \lambda R)^{-1}F^\top\mathbf{y}$$
+    </div>
+    <p><strong>Cross-validation:</strong></p>
+    <div class="mblock">
+      $$\text{k-fold CV} = \frac{1}{n}\sum_i(y_i - \hat{m}_{-\text{fold}(i)}(X_i))^2$$
+      $$\text{LOOCV shortcut (linear smoothers)} = \frac{1}{n}\sum_i\!\left(\frac{y_i - \hat{y}_i}{1 - H_{ii}}\right)^{\!2}$$
+    </div>
+    <p><strong>Bootstrap:</strong></p>
+    <div class="mblock">
+      $$\widehat{SE} = \text{sd}(\hat{\theta}^*_b), \quad \widehat{\text{bias}} = \bar{\hat{\theta}}^* - \hat{\theta}$$
+      $$\text{Percentile CI:}\;\left[\hat{\theta}^*_{(\alpha/2)},\;\hat{\theta}^*_{(1-\alpha/2)}\right]$$
+    </div>
+    <p><strong>Regression spec test:</strong></p>
+    <div class="mblock">
+      $$D = \text{MSE}_{\text{param}} - \text{MSE}_{\text{np}}, \qquad p\text{-value} = P(D^* \geq D_{\text{obs}})$$
+    </div>
+  </div>
+
+</div>
+
+<p style="text-align:center;padding:2rem 0 0;color:#999;font-size:13px;border-top:1px solid var(--border);margin-top:1rem;">
+  36-402 Spring 2026 &nbsp;·&nbsp; Good luck on Exam 5, Shay! &nbsp;·&nbsp; Open in browser → Cmd+P → Save as PDF
+</p>
+
+</div><!-- /wrap -->
+</body>
+</html>
